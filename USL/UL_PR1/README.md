@@ -1,92 +1,99 @@
-# UL PR 1 - Mall Customer Segmentation
+# Mall Customer Segmentation
 
-Red & White Skill Education - Unsupervised Learning, Practical Report 1
+**Unsupervised Learning — Practical Report 1**  
 
-In this project I grouped mall customers using three clustering algorithms and compared the results.
+
+## Overview
+
+This project applies unsupervised machine learning techniques to segment mall customers based on their purchasing behavior and income profile. Three clustering algorithms—**K-Means**, **Agglomerative Hierarchical Clustering**, and **DBSCAN**—are implemented, evaluated, and compared using internal cluster validation metrics to identify actionable customer segments.
+
+---
 
 ## Dataset
 
 - **Name:** Mall Customer Segmentation Data
-- **Source:** Kaggle - https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python
-- **File:** `Mall_Customers.csv` (200 rows, 5 columns)
-- **Columns:** CustomerID, Gender, Age, Annual Income (k$), Spending Score (1-100)
+- **Source:** [Kaggle — Customer Segmentation Tutorial in Python](https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python)
+- **File:** `Mall_Customers.csv` (200 records, 5 features)
+- **Features:** `CustomerID`, `Gender`, `Age`, `Annual Income (k$)`, `Spending Score (1-100)`
 
-CustomerID was dropped, Gender was label encoded and Age, Annual Income and Spending Score were scaled with StandardScaler. Annual Income and Spending Score were used for clustering.
+### Preprocessing
+- Dropped `CustomerID` as a non-informative identifier.
+- Label-encoded `Gender`.
+- Standardized `Age`, `Annual Income (k$)`, and `Spending Score (1-100)` using `StandardScaler`.
+- Selected `Annual Income (k$)` and `Spending Score (1-100)` as the primary feature space for clustering.
 
-## Algorithms Used
+---
 
-**1. K-Means**
-Puts each customer in the cluster with the nearest centroid. The Elbow method and Silhouette score both gave k = 5 (silhouette = 0.555).
+## Methodology
 
-**2. Agglomerative Hierarchical Clustering**
-Starts with every customer as a separate cluster and merges the closest groups step by step. Ward linkage was used and the dendrogram cut gave 5 clusters (silhouette = 0.554). Only 4 customers got a different group compared to K-Means.
+### 1. K-Means Clustering
+Partitions customers into $k$ clusters by minimizing within-cluster variance around centroids. Both the Elbow method and Silhouette analysis identified **`k = 5`** as the optimal number of clusters (Silhouette Score = `0.555`).
 
-**3. DBSCAN**
-Forms clusters from dense areas and marks far away points as noise. eps = 0.4 and min_samples = 5 were selected using the 4-NN distance plot and a grid search. It found 4 clusters and 15 noise points (silhouette = 0.478 without noise).
+### 2. Agglomerative Hierarchical Clustering
+Builds a bottom-up cluster hierarchy by iteratively merging the closest pairs using **Ward linkage**. Cutting the resulting dendrogram produced **`5` clusters** (Silhouette Score = `0.554`), with assignments differing from K-Means on only 4 customers.
 
-## Results
+### 3. DBSCAN
+Groups dense regions of customers while flagging outliers as noise. Parameter tuning via the 4-NN distance plot and grid search selected **`eps = 0.4`** and **`min_samples = 5`**, yielding **`4` clusters** and **`15` noise points** (Silhouette Score = `0.478` excluding noise).
 
-| Algorithm | Clusters | Silhouette | Davies-Bouldin | Calinski-Harabasz |
-|---|---|---|---|---|
-| K-Means | 5 | 0.555 | 0.572 | 248.6 |
+---
+
+## Evaluation Results
+
+| Algorithm | Clusters | Silhouette Score | Davies-Bouldin Index | Calinski-Harabasz Index |
+|---|---:|---:|---:|---:|
+| **K-Means** | 5 | **0.555** | **0.572** | **248.6** |
 | Hierarchical (Ward) | 5 | 0.554 | 0.578 | 244.4 |
 | DBSCAN | 4 | 0.478 | 0.591 | 146.9 |
 
-K-Means gave the best result and is recommended because the segments are easy to explain and new customers can be assigned quickly.
+**Recommendation:** **K-Means** achieved the strongest scores across all three validation metrics and is recommended for deployment due to its clear segment boundaries and fast assignment of new customers.
 
-**Customer segments (K-Means):**
-- High Income, High Spenders - VIP offers
-- High Income, Low Spenders - premium brand offers
-- Average Income, Average Spenders - loyalty points
-- Low Income, High Spenders - budget combo deals
-- Low Income, Low Spenders - discount sales
+### Identified Customer Segments (K-Means)
 
-## Screenshots
+| Segment | Profile | Suggested Marketing Strategy |
+|---|---|---|
+| **VIPs** | High Income, High Spenders | Exclusive VIP offers |
+| **Careful Affluent** | High Income, Low Spenders | Premium brand offers |
+| **Standard** | Average Income, Average Spenders | Loyalty points programs |
+| **Impulsive / Value-Seekers** | Low Income, High Spenders | Budget combo deals |
+| **Budget-Conscious** | Low Income, Low Spenders | Discount sales |
 
-**Elbow Method**
-![Elbow](screenshots/elbow.png)
+---
 
-**Silhouette Score**
-![Silhouette](screenshots/silhouette.png)
+## Visualizations
 
-**K-Means Clusters**
-![K-Means](screenshots/kmeans_clusters.png)
+### Exploratory Data Analysis
+- **Feature Distributions:** ![Histograms](screenshots/histograms.png)
+- **Correlation Heatmap:** ![Correlation Heatmap](screenshots/correlation_heatmap.png)
+- **Pairplot:** ![Pairplot](screenshots/pairplot.png)
 
-**Dendrogram (Ward Linkage)**
-![Dendrogram](screenshots/dendrogram.png)
+### Clustering & Model Evaluation
+- **Elbow Method:** ![Elbow Method](screenshots/elbow.png)
+- **Silhouette Score Analysis:** ![Silhouette Score](screenshots/silhouette.png)
+- **K-Means Clusters:** ![K-Means Clusters](screenshots/kmeans_clusters.png)
+- **Dendrogram (Ward Linkage):** ![Dendrogram](screenshots/dendrogram.png)
+- **K-Means vs. Hierarchical Comparison:** ![K-Means vs Hierarchical](screenshots/kmeans_vs_hierarchical.png)
+- **4-NN Distance Plot (DBSCAN `eps` Selection):** ![4-NN Distance Plot](screenshots/k_distance.png)
+- **DBSCAN Clusters:** ![DBSCAN Clusters](screenshots/dbscan_clusters.png)
+- **All Three Algorithms Comparison:** ![Algorithm Comparison](screenshots/algorithm_comparison.png)
 
-**K-Means vs Hierarchical**
-![Comparison](screenshots/kmeans_vs_hierarchical.png)
+---
 
-**4-NN Distance Plot (DBSCAN eps)**
-![k-distance](screenshots/k_distance.png)
+## Tech Stack
 
-**DBSCAN Clusters**
-![DBSCAN](screenshots/dbscan_clusters.png)
+- **Language & Environment:** Python, Jupyter Notebook
+- **Data Manipulation:** pandas, NumPy
+- **Visualization:** Matplotlib, Seaborn
+- **Machine Learning:** scikit-learn, SciPy
 
-**All Three Algorithms**
-![Algorithm comparison](screenshots/algorithm_comparison.png)
+---
 
-## Video
+## Project Structure
 
-Video explanation: *add your video link here*
-
-## Tools Used
-
-Python, Jupyter Notebook, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, SciPy
-
-## Requirements
-
-All libraries with versions are in `requirements.txt`.
-
+```text
+UL_PR1/
+├── Mall_Customers.csv   # Raw dataset
+├── UL_PR1.ipynb         # Jupyter Notebook with full analysis and clustering
+├── UL_PR1.html          # Static HTML export of the notebook
+├── README.md            # Project documentation
+└── screenshots/         # Generated EDA and clustering plots
 ```
-pip install -r requirements.txt
-```
-
-## Files
-
-- `UL_PR1.ipynb` - notebook with all tasks
-- `UL_PR1.html` - HTML export of the notebook
-- `Mall_Customers.csv` - dataset
-- `screenshots/` - all main plots
-- `requirements.txt` - libraries used
